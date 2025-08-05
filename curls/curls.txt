@@ -1,0 +1,13 @@
+# 1. Get holidays for a year
+curl "http://localhost:8080/holidays?year=2025"
+
+# 2. Get holidays for a specific month
+curl "http://localhost:8080/holidays?year=2025&month=12"
+
+# 3. Check if a date is holiday
+curl "http://localhost:8080/holidays/is-holiday?date=2025-12-25"
+
+# 4. Check if a datetime is within business hour
+curl -X POST "http://localhost:8080/holidays/business-hour" \
+  -H "Content-Type: application/json" \
+  -d '{"dateTime": "2025-08-04T10:00:00", "timeZone": "America/New_York"}'
